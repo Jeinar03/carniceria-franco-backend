@@ -83,6 +83,7 @@ class RolesPanelTest extends TestCase
             '/admin/productos' => $a,
             '/admin/inventario' => $a,
             '/admin/indicadores' => $a,
+            '/admin/tesis' => $a,
             '/admin/ventas' => $ac,
             '/clientes' => $a,
             '/clientes/precios-especiales' => $a,
