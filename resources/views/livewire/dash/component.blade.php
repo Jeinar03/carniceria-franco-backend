@@ -21,6 +21,9 @@
                     <button type="button" class="btn btn-light dashboard-download-all-btn" title="Descargar todas las graficas" onclick="downloadAllDashboardCharts()">
                         <i class="fas fa-download"></i>
                     </button>
+                    <a href="{{ url('admin/tesis') }}" class="btn btn-light" title="Indicadores de la tesis (antes y despues)">
+                        <i class="fas fa-graduation-cap"></i> Tesis
+                    </a>
                 </div>
             </div>
         </div>

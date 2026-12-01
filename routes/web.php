@@ -18,6 +18,7 @@ use App\Http\Livewire\Ventas\VentasController;
 use App\Http\Livewire\Sitio\SitioController;
 use App\Http\Livewire\Inventario\InventarioController;
 use App\Http\Livewire\Indicadores\IndicadoresController;
+use App\Http\Livewire\Tesis\TesisController;
 use App\Http\Livewire\MercadoPago\MercadoPagoController as MercadoPagoLivewireController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -40,6 +41,8 @@ Route::middleware(['auth'])->group(function () {
             Route::get('productos', ProductosController::class);
             Route::get('inventario', InventarioController::class);
             Route::get('indicadores', IndicadoresController::class);
+            // Datos de la tesis: solo lectura desde resources/data/tesis, no toca la base
+            Route::get('tesis', TesisController::class);
         });
 
         Route::prefix('clientes')->group(function () {

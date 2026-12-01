@@ -1,0 +1,553 @@
+{
+  "generado": "2026-12-01",
+  "fuente": {
+    "o1": "Encuesta Antes a clientes (40)",
+    "o2": "Recolección O₂: 40 clientes y 7 trabajadores, 2026-09-26 y 2026-09-27",
+    "nota": "Datos de la investigación de titulación. Solo lectura: no vienen ni se guardan en la base de la tienda."
+  },
+  "muestras": {
+    "clientes_o1": 40,
+    "clientes_o2": 40,
+    "trabajadores_o1": 0,
+    "trabajadores_o2": 7
+  },
+  "pendientes": [
+    "Encuesta O₁ de trabajadores (ítems 1–3, 7–9 y 13–18).",
+    "Datos objetivos O₁: cronometraje, bitácora de errores, pedidos por día y ticket."
+  ],
+  "y_total_clientes": {
+    "o1": {
+      "n": 40,
+      "media": 2.58,
+      "de": 0.6,
+      "cv": 23.1
+    },
+    "o2": {
+      "n": 40,
+      "media": 4.48,
+      "de": 0.38,
+      "cv": 8.5
+    },
+    "comparacion": {
+      "prueba": "t de Welch (muestras independientes)",
+      "t": 16.93,
+      "gl": 66.3,
+      "p": 9.12e-26,
+      "d_cohen": 3.79,
+      "significativa": true
+    }
+  },
+  "confiabilidad": [
+    {
+      "instrumento": "Clientes",
+      "medicion": "O₁",
+      "n": 40,
+      "k": 12,
+      "alfa": 0.831
+    },
+    {
+      "instrumento": "Clientes",
+      "medicion": "O₂",
+      "n": 40,
+      "k": 12,
+      "alfa": 0.435
+    },
+    {
+      "instrumento": "Trabajadores",
+      "medicion": "O₂",
+      "n": 7,
+      "k": 12,
+      "alfa": 0.672
+    }
+  ],
+  "indicadores": [
+    {
+      "clave": "Y-1",
+      "nombre": "Tiempo medio de atención",
+      "variable": "Y",
+      "items_trabajador": [
+        1,
+        2,
+        3
+      ],
+      "items_cliente": [
+        4,
+        5,
+        6
+      ],
+      "objetivo_o2": {
+        "valor": 3.21,
+        "unidad": "min",
+        "formula": "Σ tiempos de atención / total de pedidos",
+        "meta": "Menos de 5 min (C-3)",
+        "cumple": true,
+        "detalle": "40 pedidos, de created_at a confirmed_at"
+      },
+      "clientes": {
+        "o1": {
+          "n": 40,
+          "media": 2.6,
+          "de": 0.79,
+          "cv": 30.2
+        },
+        "o2": {
+          "n": 40,
+          "media": 4.52,
+          "de": 0.38,
+          "cv": 8.5
+        },
+        "comparacion": {
+          "prueba": "t de Welch (muestras independientes)",
+          "t": 13.86,
+          "gl": 56.7,
+          "p": 7.31e-20,
+          "d_cohen": 3.1,
+          "significativa": true
+        }
+      },
+      "trabajadores": {
+        "o1": null,
+        "o2": {
+          "n": 7,
+          "media": 4.57,
+          "de": 0.46,
+          "cv": 10.1
+        }
+      }
+    },
+    {
+      "clave": "Y-2",
+      "nombre": "Tasa de errores en pedidos",
+      "variable": "Y",
+      "items_trabajador": [
+        7,
+        8,
+        9
+      ],
+      "items_cliente": [
+        10,
+        11,
+        12
+      ],
+      "objetivo_o2": {
+        "valor": 5.0,
+        "unidad": "%",
+        "formula": "(Pedidos con error / total procesados) × 100",
+        "meta": "5 % o menos (C-8)",
+        "cumple": true,
+        "detalle": "2 de 40 pedidos (1 con error, 1 cancelado)"
+      },
+      "clientes": {
+        "o1": {
+          "n": 40,
+          "media": 2.57,
+          "de": 0.67,
+          "cv": 26.0
+        },
+        "o2": {
+          "n": 40,
+          "media": 4.44,
+          "de": 0.58,
+          "cv": 13.1
+        },
+        "comparacion": {
+          "prueba": "t de Welch (muestras independientes)",
+          "t": 13.39,
+          "gl": 76.6,
+          "p": 9.31e-22,
+          "d_cohen": 2.99,
+          "significativa": true
+        }
+      },
+      "trabajadores": {
+        "o1": null,
+        "o2": {
+          "n": 7,
+          "media": 4.48,
+          "de": 0.42,
+          "cv": 9.5
+        }
+      }
+    },
+    {
+      "clave": "Y-3",
+      "nombre": "Volumen de pedidos gestionados",
+      "variable": "Y",
+      "items_trabajador": [
+        13,
+        14,
+        15
+      ],
+      "items_cliente": [],
+      "objetivo_o2": {
+        "valor": 19.5,
+        "unidad": "pedidos/día",
+        "formula": "Folios con estatus \"completada\" por día",
+        "meta": "30 a 35 por jornada (C-11)",
+        "cumple": false,
+        "detalle": "2026-09-26: 19 · 2026-09-27: 20"
+      },
+      "trabajadores": {
+        "o1": null,
+        "o2": {
+          "n": 7,
+          "media": 4.29,
+          "de": 0.36,
+          "cv": 8.3
+        }
+      }
+    },
+    {
+      "clave": "X-1",
+      "nombre": "Aceptación de sugerencias",
+      "variable": "X",
+      "items_trabajador": [
+        16,
+        17,
+        18
+      ],
+      "items_cliente": [
+        19,
+        20,
+        21
+      ],
+      "objetivo_o2": {
+        "valor": 33.6,
+        "unidad": "%",
+        "formula": "(Sugerencias aceptadas / mostradas) × 100",
+        "meta": "25 % o más (C-15)",
+        "cumple": true,
+        "detalle": "41 de 122 sugerencias"
+      },
+      "clientes": {
+        "o1": {
+          "n": 40,
+          "media": 2.14,
+          "de": 0.68,
+          "cv": 31.9
+        },
+        "o2": {
+          "n": 40,
+          "media": 4.22,
+          "de": 0.39,
+          "cv": 9.2
+        },
+        "comparacion": {
+          "prueba": "t de Welch (muestras independientes)",
+          "t": 16.78,
+          "gl": 61.8,
+          "p": 1.11e-24,
+          "d_cohen": 3.75,
+          "significativa": true
+        }
+      },
+      "trabajadores": {
+        "o1": null,
+        "o2": {
+          "n": 7,
+          "media": 4.24,
+          "de": 0.46,
+          "cv": 10.9
+        }
+      }
+    },
+    {
+      "clave": "X-2",
+      "nombre": "Satisfacción del cliente",
+      "variable": "X",
+      "items_trabajador": [],
+      "items_cliente": [
+        22,
+        23,
+        24
+      ],
+      "objetivo_o2": {
+        "valor": 4.43,
+        "unidad": "puntos (1–5)",
+        "formula": "Σ puntuaciones / total de encuestas",
+        "meta": "80 % o más con 4 o 5 en el ítem 24 (C-19)",
+        "cumple": true,
+        "detalle": "85.0 % calificó con 4 o 5 la experiencia general"
+      },
+      "clientes": {
+        "o1": {
+          "n": 40,
+          "media": 2.64,
+          "de": 0.67,
+          "cv": 25.3
+        },
+        "o2": {
+          "n": 40,
+          "media": 4.43,
+          "de": 0.41,
+          "cv": 9.4
+        },
+        "comparacion": {
+          "prueba": "t de Welch (muestras independientes)",
+          "t": 14.41,
+          "gl": 65.2,
+          "p": 6.24e-22,
+          "d_cohen": 3.22,
+          "significativa": true
+        }
+      }
+    },
+    {
+      "clave": "X-3",
+      "nombre": "Ticket promedio",
+      "variable": "X",
+      "items_trabajador": [],
+      "items_cliente": [],
+      "objetivo_o2": {
+        "valor": 436.67,
+        "unidad": "$ MXN",
+        "formula": "Total de ingresos / total de ventas",
+        "meta": "Ticket con sugerencia mayor que sin sugerencia (C-22)",
+        "cumple": true,
+        "detalle": "Con sugerencia $492.77 · sin sugerencia $324.46"
+      }
+    }
+  ],
+  "items": [
+    {
+      "n": 1,
+      "texto": "Registrar y confirmar un pedido me toma poco tiempo.",
+      "informante": "Trabajador",
+      "indicador": "Y-1",
+      "media_o1": null,
+      "media_o2": 4.43,
+      "fav_o1": null,
+      "fav_o2": 85.7
+    },
+    {
+      "n": 2,
+      "texto": "Puedo capturar un pedido completo (cliente, cortes, peso y forma de entrega) en pocos pasos.",
+      "informante": "Trabajador",
+      "indicador": "Y-1",
+      "media_o1": null,
+      "media_o2": 4.71,
+      "fav_o1": null,
+      "fav_o2": 100.0
+    },
+    {
+      "n": 3,
+      "texto": "Los clientes esperan poco tiempo para que su pedido quede confirmado.",
+      "informante": "Trabajador",
+      "indicador": "Y-1",
+      "media_o1": null,
+      "media_o2": 4.57,
+      "fav_o1": null,
+      "fav_o2": 100.0
+    },
+    {
+      "n": 4,
+      "texto": "Hacer y confirmar mi pedido fue rápido.",
+      "informante": "Cliente",
+      "indicador": "Y-1",
+      "media_o1": 2.35,
+      "media_o2": 4.5,
+      "fav_o1": 7.5,
+      "fav_o2": 97.5
+    },
+    {
+      "n": 5,
+      "texto": "No tuve que esperar ni insistir para que confirmaran mi pedido.",
+      "informante": "Cliente",
+      "indicador": "Y-1",
+      "media_o1": 3.02,
+      "media_o2": 4.7,
+      "fav_o1": 30.0,
+      "fav_o2": 100.0
+    },
+    {
+      "n": 6,
+      "texto": "El tiempo que esperé para tener mi pedido listo fue el que me indicaron.",
+      "informante": "Cliente",
+      "indicador": "Y-1",
+      "media_o1": 2.42,
+      "media_o2": 4.35,
+      "fav_o1": 10.0,
+      "fav_o2": 95.0
+    },
+    {
+      "n": 7,
+      "texto": "Los pedidos que preparo coinciden con lo que el cliente solicitó (tipo de corte, peso y empaque).",
+      "informante": "Trabajador",
+      "indicador": "Y-2",
+      "media_o1": null,
+      "media_o2": 4.29,
+      "fav_o1": null,
+      "fav_o2": 85.7
+    },
+    {
+      "n": 8,
+      "texto": "La información del pedido llega completa y clara, por lo que casi no necesito volver a preguntar al cliente.",
+      "informante": "Trabajador",
+      "indicador": "Y-2",
+      "media_o1": null,
+      "media_o2": 4.57,
+      "fav_o1": null,
+      "fav_o2": 100.0
+    },
+    {
+      "n": 9,
+      "texto": "Recibimos pocos reclamos o devoluciones por pedidos equivocados.",
+      "informante": "Trabajador",
+      "indicador": "Y-2",
+      "media_o1": null,
+      "media_o2": 4.57,
+      "fav_o1": null,
+      "fav_o2": 100.0
+    },
+    {
+      "n": 10,
+      "texto": "Mi pedido llegó con los cortes y el peso que solicité.",
+      "informante": "Cliente",
+      "indicador": "Y-2",
+      "media_o1": 2.65,
+      "media_o2": 4.35,
+      "fav_o1": 15.0,
+      "fav_o2": 87.5
+    },
+    {
+      "n": 11,
+      "texto": "Mi pedido incluyó las indicaciones especiales que pedí (grosor, limpieza, porciones).",
+      "informante": "Cliente",
+      "indicador": "Y-2",
+      "media_o1": 2.7,
+      "media_o2": 4.53,
+      "fav_o1": 20.0,
+      "fav_o2": 95.0
+    },
+    {
+      "n": 12,
+      "texto": "No tuve que corregir ni reclamar por errores en mi pedido.",
+      "informante": "Cliente",
+      "indicador": "Y-2",
+      "media_o1": 2.35,
+      "media_o2": 4.45,
+      "fav_o1": 2.5,
+      "fav_o2": 95.0
+    },
+    {
+      "n": 13,
+      "texto": "En horas pico y fines de semana logro atender los pedidos sin que se me acumulen.",
+      "informante": "Trabajador",
+      "indicador": "Y-3",
+      "media_o1": null,
+      "media_o2": 3.86,
+      "fav_o1": null,
+      "fav_o2": 71.4
+    },
+    {
+      "n": 14,
+      "texto": "Puedo organizar mi turno y priorizar los pedidos con facilidad.",
+      "informante": "Trabajador",
+      "indicador": "Y-3",
+      "media_o1": null,
+      "media_o2": 4.57,
+      "fav_o1": null,
+      "fav_o2": 100.0
+    },
+    {
+      "n": 15,
+      "texto": "El equipo completa los pedidos del día sin retrasos.",
+      "informante": "Trabajador",
+      "indicador": "Y-3",
+      "media_o1": null,
+      "media_o2": 4.43,
+      "fav_o1": null,
+      "fav_o2": 100.0
+    },
+    {
+      "n": 16,
+      "texto": "Al capturar un pedido, la aplicación me muestra las compras y preferencias anteriores del cliente.",
+      "informante": "Trabajador",
+      "indicador": "X-1",
+      "media_o1": null,
+      "media_o2": 4.14,
+      "fav_o1": null,
+      "fav_o2": 71.4
+    },
+    {
+      "n": 17,
+      "texto": "Las sugerencias de cortes o complementos que muestra la aplicación son adecuadas para cada cliente.",
+      "informante": "Trabajador",
+      "indicador": "X-1",
+      "media_o1": null,
+      "media_o2": 4.14,
+      "fav_o1": null,
+      "fav_o2": 100.0
+    },
+    {
+      "n": 18,
+      "texto": "Los clientes aceptan con frecuencia las sugerencias que les hago desde la aplicación.",
+      "informante": "Trabajador",
+      "indicador": "X-1",
+      "media_o1": null,
+      "media_o2": 4.43,
+      "fav_o1": null,
+      "fav_o2": 100.0
+    },
+    {
+      "n": 19,
+      "texto": "Las sugerencias de cortes o productos que me muestra la aplicación coinciden con lo que suelo comprar.",
+      "informante": "Cliente",
+      "indicador": "X-1",
+      "media_o1": 2.02,
+      "media_o2": 4.12,
+      "fav_o1": 2.5,
+      "fav_o2": 90.0
+    },
+    {
+      "n": 20,
+      "texto": "La aplicación recuerda mis preferencias (tipo de carne, corte, peso) entre un pedido y otro.",
+      "informante": "Cliente",
+      "indicador": "X-1",
+      "media_o1": 2.05,
+      "media_o2": 4.25,
+      "fav_o1": 0.0,
+      "fav_o2": 90.0
+    },
+    {
+      "n": 21,
+      "texto": "Las sugerencias me ayudaron a decidir mi pedido o a aprovechar promociones.",
+      "informante": "Cliente",
+      "indicador": "X-1",
+      "media_o1": 2.35,
+      "media_o2": 4.3,
+      "fav_o1": 7.5,
+      "fav_o2": 87.5
+    },
+    {
+      "n": 22,
+      "texto": "¿Qué tan satisfecho(a) estás con la rapidez con la que atendieron y confirmaron tu pedido?",
+      "informante": "Cliente",
+      "indicador": "X-2",
+      "media_o1": 2.55,
+      "media_o2": 4.53,
+      "fav_o1": 7.5,
+      "fav_o2": 92.5
+    },
+    {
+      "n": 23,
+      "texto": "¿Qué tan satisfecho(a) estás con la atención (trato y claridad) que recibiste al hacer tu pedido?",
+      "informante": "Cliente",
+      "indicador": "X-2",
+      "media_o1": 2.73,
+      "media_o2": 4.53,
+      "fav_o1": 15.0,
+      "fav_o2": 95.0
+    },
+    {
+      "n": 24,
+      "texto": "¿Qué tan satisfecho(a) estás, en general, con tu experiencia al hacer pedidos por este medio?",
+      "informante": "Cliente",
+      "indicador": "X-2",
+      "media_o1": 2.65,
+      "media_o2": 4.25,
+      "fav_o1": 22.5,
+      "fav_o2": 85.0
+    }
+  ]
+}
