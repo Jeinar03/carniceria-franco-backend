@@ -7,7 +7,7 @@
                     <p class="tesis-subtitle mb-0">Mejora antes (O₁) y después (O₂) de la aplicación web, por indicador de la tabla de operacionalización</p>
                 </div>
                 <div class="tesis-header-actions">
-                    <span class="tesis-badge"><i class="fas fa-lock"></i> Datos de la investigación · solo lectura</span>
+                    <span class="tesis-badge"><i class="fas fa-lock"></i> {{ $datos['etiqueta'] ?? 'Prueba piloto' }} · solo lectura</span>
                     <a href="{{ url('home') }}" class="btn btn-light btn-sm">Volver al dashboard</a>
                 </div>
             </div>
@@ -19,53 +19,55 @@
     @else
         @php
             $fmt = fn ($v, $d = 2) => $v === null ? '—' : number_format((float) $v, $d);
+            $pv = fn ($p) => $p < 0.001 ? '< 0.001' : '= ' . number_format((float) $p, 3);
             $ancho = fn ($v) => $v === null ? 0 : max(0, min(100, ((float) $v - 1) / 4 * 100));
             $grupo = $informante;
-            $yTotal = $datos['y_total_clientes'];
+            $yTotal = $datos['y_total'][$grupo];
+            $valorObj = function ($v, $unidad) use ($fmt) {
+                if ($v === null) return 'No aplica';
+                if ($unidad === '$ MXN') return '$' . $fmt($v);
+                return $fmt($v, in_array($unidad, ['%', 'pedidos/día'], true) ? 1 : 2) . ' ' . ($unidad === 'puntos (1–5)' ? 'pts' : $unidad);
+            };
         @endphp
 
         <div class="row mt-3">
             <div class="col-sm-12">
                 <div class="tesis-nota">
-                    <strong>Fuente.</strong> O₁: {{ $datos['fuente']['o1'] }}. O₂: {{ $datos['fuente']['o2'] }}.
-                    {{ $datos['fuente']['nota'] }}
-                    Escala Likert de 1 a 5. Comparación con {{ $yTotal['comparacion']['prueba'] }}, α = 0.05.
+                    <strong>O₁</strong> {{ $datos['fuente']['o1'] }}. <strong>O₂</strong> {{ $datos['fuente']['o2'] }}.
+                    {{ $datos['fuente']['nota'] }} Escala Likert de 1 a 5; prueba t de Student pareada, α = 0.05.
                 </div>
             </div>
         </div>
 
         <div class="row mt-3">
-            <div class="col-md-4 col-sm-12 mb-3">
-                <div class="tesis-kpi">
-                    <span>Percepción de optimización (Y total, clientes)</span>
-                    <strong>{{ $fmt($yTotal['o1']['media']) }} → {{ $fmt($yTotal['o2']['media']) }}</strong>
-                    <small>+{{ $fmt($yTotal['o2']['media'] - $yTotal['o1']['media']) }} puntos · d de Cohen {{ $fmt($yTotal['comparacion']['d_cohen']) }}</small>
+            <div class="col-sm-12 mb-3">
+                <div class="btn-group" role="group" aria-label="Informante">
+                    <button type="button" wire:click="verInformante('clientes')" class="btn btn-sm {{ $grupo === 'clientes' ? 'btn-dark' : 'btn-light' }}">Clientes ({{ $datos['muestras']['clientes_o2'] }})</button>
+                    <button type="button" wire:click="verInformante('trabajadores')" class="btn btn-sm {{ $grupo === 'trabajadores' ? 'btn-dark' : 'btn-light' }}">Trabajadores ({{ $datos['muestras']['trabajadores_o2'] }})</button>
                 </div>
             </div>
             <div class="col-md-4 col-sm-12 mb-3">
                 <div class="tesis-kpi">
-                    <span>Prueba de hipótesis (Y total, clientes)</span>
+                    <span>Optimización del proceso (Y total, {{ $grupo }})</span>
+                    <strong>{{ $fmt($yTotal['o1']['media']) }} → {{ $fmt($yTotal['o2']['media']) }}</strong>
+                    <small>+{{ $fmt($yTotal['comparacion']['d_media']) }} puntos · CV {{ $fmt($yTotal['o1']['cv'], 1) }} % → {{ $fmt($yTotal['o2']['cv'], 1) }} %</small>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-12 mb-3">
+                <div class="tesis-kpi">
+                    <span>Prueba de hipótesis (Y total, {{ $grupo }})</span>
                     <strong>t = {{ $fmt($yTotal['comparacion']['t']) }}</strong>
                     <small>
-                        gl = {{ $fmt($yTotal['comparacion']['gl'], 1) }} · p {{ $yTotal['comparacion']['p'] < 0.001 ? '< 0.001' : '= ' . $fmt($yTotal['comparacion']['p'], 3) }} ·
-                        {{ $yTotal['comparacion']['significativa'] ? 'Se rechaza H₀' : 'No se rechaza H₀' }}
+                        gl = {{ $yTotal['comparacion']['gl'] }} · t crít. {{ $fmt($yTotal['comparacion']['t_critica'], 3) }} · p {{ $pv($yTotal['comparacion']['p']) }} ·
+                        d = {{ $fmt($yTotal['comparacion']['d_cohen']) }} · {{ $yTotal['comparacion']['significativa'] ? 'Se rechaza H₀' : 'No se rechaza H₀' }}
                     </small>
                 </div>
             </div>
             <div class="col-md-4 col-sm-12 mb-3">
                 <div class="tesis-kpi">
-                    <span>Muestras</span>
-                    <strong>{{ $datos['muestras']['clientes_o1'] }} / {{ $datos['muestras']['clientes_o2'] }} clientes</strong>
-                    <small>{{ $datos['muestras']['trabajadores_o2'] }} trabajadores en O₂ · {{ $datos['muestras']['trabajadores_o1'] }} en O₁</small>
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-sm-12 mb-2">
-                <div class="btn-group" role="group" aria-label="Informante">
-                    <button type="button" wire:click="verInformante('clientes')" class="btn btn-sm {{ $grupo === 'clientes' ? 'btn-dark' : 'btn-light' }}">Clientes</button>
-                    <button type="button" wire:click="verInformante('trabajadores')" class="btn btn-sm {{ $grupo === 'trabajadores' ? 'btn-dark' : 'btn-light' }}">Trabajadores</button>
+                    <span>Respuestas favorables (4 o 5), {{ $grupo }}</span>
+                    <strong>{{ $fmt($datos['favorables_globales'][$grupo]['o1'], 1) }} % → {{ $fmt($datos['favorables_globales'][$grupo]['o2'], 1) }} %</strong>
+                    <small>Meta por ítem: 70 % o más</small>
                 </div>
             </div>
         </div>
@@ -74,7 +76,7 @@
             @foreach ($datos['indicadores'] as $ind)
                 @php
                     $likert = $ind[$grupo] ?? null;
-                    $obj = $ind['objetivo_o2'];
+                    $obj = $ind['objetivo'];
                 @endphp
                 <div class="col-xl-4 col-md-6 col-sm-12 mb-3">
                     <div class="tesis-card">
@@ -84,46 +86,38 @@
                         </div>
 
                         <div class="tesis-bloque">
+                            <div class="tesis-bloque-titulo">Dato del proceso</div>
+                            <div class="tesis-antes-despues">
+                                <div><small>O₁ Antes</small><strong>{{ $valorObj($obj['o1']['valor'], $obj['unidad']) }}</strong></div>
+                                <i class="fas fa-arrow-right"></i>
+                                <div><small>O₂ Después</small><strong>{{ $valorObj($obj['o2']['valor'], $obj['unidad']) }}</strong></div>
+                                <span class="tesis-meta {{ $obj['cumple'] ? 'tesis-cumple' : 'tesis-no-cumple' }}">{{ $obj['cumple'] ? 'Cumple' : 'No cumple' }}</span>
+                            </div>
+                            <small class="d-block">{{ $obj['formula'] }} · Meta: {{ $obj['meta'] }}</small>
+                            <small class="d-block text-muted">O₂: {{ $obj['o2']['detalle'] }}</small>
+                            @isset($obj['comparacion'])
+                                <small class="d-block text-muted">{{ $obj['comparacion']['prueba'] }}: t = {{ $fmt($obj['comparacion']['t']) }}, p {{ $pv($obj['comparacion']['p']) }}</small>
+                            @endisset
+                        </div>
+
+                        <div class="tesis-bloque">
                             <div class="tesis-bloque-titulo">Percepción Likert ({{ $grupo }})</div>
                             @if ($likert)
                                 @foreach (['o1' => 'O₁ Antes', 'o2' => 'O₂ Después'] as $med => $etiqueta)
                                     <div class="tesis-barra-fila">
                                         <span class="tesis-barra-etiqueta">{{ $etiqueta }}</span>
                                         <div class="tesis-barra">
-                                            @if ($likert[$med])
-                                                <div class="tesis-barra-valor tesis-{{ $med }}" style="width: {{ $ancho($likert[$med]['media']) }}%"></div>
-                                            @endif
+                                            <div class="tesis-barra-valor tesis-{{ $med }}" style="width: {{ $ancho($likert[$med]['media']) }}%"></div>
                                         </div>
-                                        <span class="tesis-barra-numero">{{ $likert[$med] ? $fmt($likert[$med]['media']) : 'Pendiente' }}</span>
+                                        <span class="tesis-barra-numero">{{ $fmt($likert[$med]['media']) }}</span>
                                     </div>
                                 @endforeach
-                                @if (isset($likert['comparacion']))
-                                    <small class="tesis-prueba">
-                                        +{{ $fmt($likert['o2']['media'] - $likert['o1']['media']) }} ·
-                                        t = {{ $fmt($likert['comparacion']['t']) }} ·
-                                        p {{ $likert['comparacion']['p'] < 0.001 ? '< 0.001' : '= ' . $fmt($likert['comparacion']['p'], 3) }} ·
-                                        d = {{ $fmt($likert['comparacion']['d_cohen']) }}
-                                    </small>
-                                @elseif (!$likert['o1'])
-                                    <small class="tesis-prueba">Falta la medición O₁ para comparar.</small>
-                                @endif
+                                <small class="tesis-prueba">
+                                    +{{ $fmt($likert['comparacion']['d_media']) }} · t = {{ $fmt($likert['comparacion']['t']) }} ·
+                                    p {{ $pv($likert['comparacion']['p']) }} · d = {{ $fmt($likert['comparacion']['d_cohen']) }}
+                                </small>
                             @else
                                 <small class="text-muted">Este indicador no tiene ítems para {{ $grupo }}.</small>
-                            @endif
-                        </div>
-
-                        <div class="tesis-bloque">
-                            <div class="tesis-bloque-titulo">Dato objetivo O₂</div>
-                            <div class="tesis-objetivo">
-                                <strong>{{ $ind['clave'] === 'X-3' ? '$' . $fmt($obj['valor']) : $fmt($obj['valor'], $obj['unidad'] === '%' ? 1 : 2) . ' ' . $obj['unidad'] }}</strong>
-                                <span class="tesis-meta {{ $obj['cumple'] ? 'tesis-cumple' : 'tesis-no-cumple' }}">
-                                    {{ $obj['cumple'] ? 'Cumple' : 'No cumple' }}
-                                </span>
-                            </div>
-                            <small class="d-block">{{ $obj['formula'] }}</small>
-                            <small class="d-block">Meta: {{ $obj['meta'] }}</small>
-                            @if (!empty($obj['detalle']))
-                                <small class="d-block text-muted">{{ $obj['detalle'] }}</small>
                             @endif
                         </div>
                     </div>
@@ -149,7 +143,7 @@
                                             <td>{{ $item['indicador'] }}</td>
                                             <td>{{ $fmt($item['media_o1']) }}</td>
                                             <td>{{ $fmt($item['media_o2']) }}</td>
-                                            <td>{{ $item['fav_o1'] === null ? '—' : $fmt($item['fav_o1'], 1) . ' %' }}</td>
+                                            <td>{{ $fmt($item['fav_o1'], 1) }} %</td>
                                             <td class="{{ $item['fav_o2'] >= 70 ? 'tesis-cumple-texto' : 'tesis-no-cumple-texto' }}">{{ $fmt($item['fav_o2'], 1) }} %</td>
                                         </tr>
                                     @endif
@@ -157,7 +151,6 @@
                             </tbody>
                         </table>
                     </div>
-                    <small class="text-muted">Meta por ítem: 70 % o más de respuestas 4 o 5.</small>
                 </div>
             </div>
             <div class="col-lg-4 col-sm-12 mb-3">
@@ -171,23 +164,27 @@
                                     <td>{{ $c['instrumento'] }}</td>
                                     <td>{{ $c['medicion'] }}</td>
                                     <td>{{ $c['n'] }}</td>
-                                    <td class="{{ $c['alfa'] >= 0.7 ? 'tesis-cumple-texto' : 'tesis-no-cumple-texto' }}">{{ $fmt($c['alfa'], 3) }}</td>
+                                    <td>{{ $fmt($c['alfa'], 3) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
                     </table>
-                    <small class="text-muted">Aceptable desde 0.70.</small>
                 </div>
-                @if (!empty($datos['pendientes']))
-                    <div class="tesis-card">
-                        <h5 class="mb-2">Pendiente de medir</h5>
-                        <ul class="mb-0 pl-3">
-                            @foreach ($datos['pendientes'] as $p)
-                                <li><small>{{ $p }}</small></li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
+                <div class="tesis-card">
+                    <h5 class="mb-2">Modelo de regresión (O₂)</h5>
+                    @foreach ($datos['regresion'] as $quien => $m)
+                        <div class="tesis-bloque">
+                            <div class="tesis-bloque-titulo">{{ ucfirst($quien) }} · predictores {{ $m['predictores'] }}</div>
+                            <small class="d-block">
+                                Ŷ = {{ $fmt($m['coeficientes'][0], 3) }}
+                                @foreach (array_slice($m['coeficientes'], 1) as $n => $b)
+                                    {{ $b < 0 ? '−' : '+' }} {{ $fmt(abs($b), 3) }}·X{{ $n + 1 }}
+                                @endforeach
+                            </small>
+                            <small class="d-block">R = {{ $fmt($m['r'], 3) }} · R² = {{ $fmt($m['r2'], 3) }} · F({{ $m['gl'][0] }}, {{ $m['gl'][1] }}) = {{ $fmt($m['f']) }} · p {{ $pv($m['p']) }}</small>
+                        </div>
+                    @endforeach
+                </div>
             </div>
         </div>
     @endif
@@ -210,16 +207,18 @@
         .tesis-var-x { background: #b8322a; }
         .tesis-bloque { border-top: 1px solid #eee; padding-top: 10px; margin-top: 10px; }
         .tesis-bloque-titulo { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #6b6f82; margin-bottom: 6px; }
+        .tesis-antes-despues { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
+        .tesis-antes-despues small { display: block; font-size: 11px; color: #6b6f82; }
+        .tesis-antes-despues strong { font-size: 18px; color: #1b1e2e; }
+        .tesis-antes-despues .tesis-meta { margin-left: auto; }
         .tesis-barra-fila { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
         .tesis-barra-etiqueta { width: 78px; font-size: 12px; color: #3b3f5c; }
         .tesis-barra { flex: 1; height: 12px; background: #eef0f5; border-radius: 6px; overflow: hidden; }
         .tesis-barra-valor { height: 100%; border-radius: 6px; }
         .tesis-o1 { background: #a3a7bd; }
         .tesis-o2 { background: #2e8b57; }
-        .tesis-barra-numero { width: 64px; text-align: right; font-weight: 700; font-size: 13px; }
+        .tesis-barra-numero { width: 44px; text-align: right; font-weight: 700; font-size: 13px; }
         .tesis-prueba { color: #3b3f5c; }
-        .tesis-objetivo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-        .tesis-objetivo strong { font-size: 20px; color: #1b1e2e; }
         .tesis-meta { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
         .tesis-cumple { background: #e3f4ea; color: #1e6b41; }
         .tesis-no-cumple { background: #fbe7e5; color: #a12a22; }

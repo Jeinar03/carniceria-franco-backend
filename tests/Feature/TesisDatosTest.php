@@ -56,9 +56,16 @@ class TesisDatosTest extends TestCase
         $this->assertCount(24, $datos['items']);
 
         foreach ($datos['indicadores'] as $ind) {
-            $this->assertArrayHasKey('valor', $ind['objetivo_o2']);
-            $this->assertArrayHasKey('meta', $ind['objetivo_o2']);
+            $this->assertArrayHasKey('valor', $ind['objetivo']['o1']);
+            $this->assertArrayHasKey('valor', $ind['objetivo']['o2']);
+            $this->assertArrayHasKey('meta', $ind['objetivo']);
         }
+
+        // O1 y O2 completos para los dos informantes (7 trabajadores y 40 clientes)
+        $this->assertSame(7, $datos['muestras']['trabajadores_o1']);
+        $this->assertSame(40, $datos['muestras']['clientes_o1']);
+        $this->assertCount(4, $datos['confiabilidad']);
+        $this->assertSame('t de Student pareada', $datos['y_total']['trabajadores']['comparacion']['prueba']);
     }
 
     public function test_el_archivo_no_trae_nombres_de_personas(): void
@@ -95,7 +102,8 @@ class TesisDatosTest extends TestCase
             ->test(TesisController::class)
             ->call('verInformante', 'trabajadores')
             ->assertSet('informante', 'trabajadores')
-            ->assertSee('Pendiente')
+            ->assertSee('Volumen de pedidos gestionados')
+            ->assertDontSee('Pendiente')
             ->call('verInformante', 'otro')
             ->assertSet('informante', 'clientes');
 

@@ -1,48 +1,95 @@
 {
   "generado": "2026-12-01",
+  "etiqueta": "Prueba piloto",
   "fuente": {
-    "o1": "Encuesta Antes a clientes (40)",
-    "o2": "Recolección O₂: 40 clientes y 7 trabajadores, 2026-09-26 y 2026-09-27",
-    "nota": "Datos de la investigación de titulación. Solo lectura: no vienen ni se guardan en la base de la tienda."
+    "o1": "Método tradicional: 40 clientes, 7 trabajadores y 40 pedidos (2026-09-19 y 2026-09-20)",
+    "o2": "Sistema web: 40 clientes, 7 trabajadores y 40 pedidos (2026-09-26 y 2026-09-27)",
+    "nota": "Solo lectura: estos datos no vienen ni se guardan en la base de la tienda."
   },
   "muestras": {
     "clientes_o1": 40,
     "clientes_o2": 40,
-    "trabajadores_o1": 0,
-    "trabajadores_o2": 7
+    "trabajadores_o1": 7,
+    "trabajadores_o2": 7,
+    "pedidos_o1": 40,
+    "pedidos_o2": 40
   },
-  "pendientes": [
-    "Encuesta O₁ de trabajadores (ítems 1–3, 7–9 y 13–18).",
-    "Datos objetivos O₁: cronometraje, bitácora de errores, pedidos por día y ticket."
-  ],
-  "y_total_clientes": {
-    "o1": {
-      "n": 40,
-      "media": 2.58,
-      "de": 0.6,
-      "cv": 23.1
+  "y_total": {
+    "clientes": {
+      "o1": {
+        "n": 40,
+        "media": 2.58,
+        "de": 0.6,
+        "cv": 23.1
+      },
+      "o2": {
+        "n": 40,
+        "media": 4.48,
+        "de": 0.38,
+        "cv": 8.5
+      },
+      "comparacion": {
+        "prueba": "t de Student pareada",
+        "d_media": 1.9,
+        "t": 15.22,
+        "gl": 39,
+        "t_critica": 2.023,
+        "p": 5.37e-18,
+        "d_cohen": 2.41,
+        "significativa": true
+      }
     },
-    "o2": {
-      "n": 40,
-      "media": 4.48,
-      "de": 0.38,
-      "cv": 8.5
-    },
-    "comparacion": {
-      "prueba": "t de Welch (muestras independientes)",
-      "t": 16.93,
-      "gl": 66.3,
-      "p": 9.12e-26,
-      "d_cohen": 3.79,
-      "significativa": true
+    "trabajadores": {
+      "o1": {
+        "n": 7,
+        "media": 2.48,
+        "de": 0.54,
+        "cv": 21.8
+      },
+      "o2": {
+        "n": 7,
+        "media": 4.44,
+        "de": 0.27,
+        "cv": 6.1
+      },
+      "comparacion": {
+        "prueba": "t de Student pareada",
+        "d_media": 1.97,
+        "t": 8.87,
+        "gl": 6,
+        "t_critica": 2.447,
+        "p": 0.000114,
+        "d_cohen": 3.35,
+        "significativa": true
+      }
     }
   },
   "confiabilidad": [
+    {
+      "instrumento": "Trabajadores",
+      "medicion": "O₁",
+      "n": 7,
+      "k": 12,
+      "suma_var_items": 9.619,
+      "var_total": 51.143,
+      "alfa": 0.886
+    },
+    {
+      "instrumento": "Trabajadores",
+      "medicion": "O₂",
+      "n": 7,
+      "k": 12,
+      "suma_var_items": 4.571,
+      "var_total": 11.905,
+      "alfa": 0.672
+    },
     {
       "instrumento": "Clientes",
       "medicion": "O₁",
       "n": 40,
       "k": 12,
+      "suma_var_items": 7.985,
+      "var_total": 33.515,
       "alfa": 0.831
     },
     {
@@ -50,16 +97,21 @@
       "medicion": "O₂",
       "n": 40,
       "k": 12,
+      "suma_var_items": 5.133,
+      "var_total": 8.541,
       "alfa": 0.435
-    },
-    {
-      "instrumento": "Trabajadores",
-      "medicion": "O₂",
-      "n": 7,
-      "k": 12,
-      "alfa": 0.672
     }
   ],
+  "favorables_globales": {
+    "trabajadores": {
+      "o1": 9.5,
+      "o2": 92.9
+    },
+    "clientes": {
+      "o1": 11.7,
+      "o2": 92.5
+    }
+  },
   "indicadores": [
     {
       "clave": "Y-1",
@@ -75,13 +127,49 @@
         5,
         6
       ],
-      "objetivo_o2": {
-        "valor": 3.21,
+      "objetivo": {
         "unidad": "min",
         "formula": "Σ tiempos de atención / total de pedidos",
         "meta": "Menos de 5 min (C-3)",
         "cumple": true,
-        "detalle": "40 pedidos, de created_at a confirmed_at"
+        "o1": {
+          "valor": 8.28,
+          "detalle": "40 pedidos cronometrados"
+        },
+        "o2": {
+          "valor": 3.21,
+          "detalle": "40 pedidos cronometrados"
+        },
+        "comparacion": {
+          "prueba": "t de Welch",
+          "t": -9.83,
+          "p": 3.25e-14,
+          "significativa": true
+        }
+      },
+      "trabajadores": {
+        "o1": {
+          "n": 7,
+          "media": 2.71,
+          "de": 0.65,
+          "cv": 24.0
+        },
+        "o2": {
+          "n": 7,
+          "media": 4.57,
+          "de": 0.46,
+          "cv": 10.1
+        },
+        "comparacion": {
+          "prueba": "t de Student pareada",
+          "d_media": 1.86,
+          "t": 4.75,
+          "gl": 6,
+          "t_critica": 2.447,
+          "p": 0.00315,
+          "d_cohen": 1.8,
+          "significativa": true
+        }
       },
       "clientes": {
         "o1": {
@@ -97,21 +185,14 @@
           "cv": 8.5
         },
         "comparacion": {
-          "prueba": "t de Welch (muestras independientes)",
-          "t": 13.86,
-          "gl": 56.7,
-          "p": 7.31e-20,
-          "d_cohen": 3.1,
+          "prueba": "t de Student pareada",
+          "d_media": 1.92,
+          "t": 13.26,
+          "gl": 39,
+          "t_critica": 2.023,
+          "p": 5e-16,
+          "d_cohen": 2.1,
           "significativa": true
-        }
-      },
-      "trabajadores": {
-        "o1": null,
-        "o2": {
-          "n": 7,
-          "media": 4.57,
-          "de": 0.46,
-          "cv": 10.1
         }
       }
     },
@@ -129,13 +210,43 @@
         11,
         12
       ],
-      "objetivo_o2": {
-        "valor": 5.0,
+      "objetivo": {
         "unidad": "%",
         "formula": "(Pedidos con error / total procesados) × 100",
         "meta": "5 % o menos (C-8)",
         "cumple": true,
-        "detalle": "2 de 40 pedidos (1 con error, 1 cancelado)"
+        "o1": {
+          "valor": 15.0,
+          "detalle": "6 de 40 pedidos (2 con error, 4 cancelados)"
+        },
+        "o2": {
+          "valor": 5.0,
+          "detalle": "2 de 40 pedidos (1 con error, 1 cancelados)"
+        }
+      },
+      "trabajadores": {
+        "o1": {
+          "n": 7,
+          "media": 2.43,
+          "de": 0.32,
+          "cv": 13.1
+        },
+        "o2": {
+          "n": 7,
+          "media": 4.48,
+          "de": 0.42,
+          "cv": 9.5
+        },
+        "comparacion": {
+          "prueba": "t de Student pareada",
+          "d_media": 2.05,
+          "t": 13.38,
+          "gl": 6,
+          "t_critica": 2.447,
+          "p": 1.08e-05,
+          "d_cohen": 5.06,
+          "significativa": true
+        }
       },
       "clientes": {
         "o1": {
@@ -151,21 +262,14 @@
           "cv": 13.1
         },
         "comparacion": {
-          "prueba": "t de Welch (muestras independientes)",
-          "t": 13.39,
-          "gl": 76.6,
-          "p": 9.31e-22,
-          "d_cohen": 2.99,
+          "prueba": "t de Student pareada",
+          "d_media": 1.88,
+          "t": 12.06,
+          "gl": 39,
+          "t_critica": 2.023,
+          "p": 9.86e-15,
+          "d_cohen": 1.91,
           "significativa": true
-        }
-      },
-      "trabajadores": {
-        "o1": null,
-        "o2": {
-          "n": 7,
-          "media": 4.48,
-          "de": 0.42,
-          "cv": 9.5
         }
       }
     },
@@ -179,21 +283,42 @@
         15
       ],
       "items_cliente": [],
-      "objetivo_o2": {
-        "valor": 19.5,
+      "objetivo": {
         "unidad": "pedidos/día",
         "formula": "Folios con estatus \"completada\" por día",
         "meta": "30 a 35 por jornada (C-11)",
         "cumple": false,
-        "detalle": "2026-09-26: 19 · 2026-09-27: 20"
+        "o1": {
+          "valor": 18.0,
+          "detalle": "2026-09-19: 19 · 2026-09-20: 17"
+        },
+        "o2": {
+          "valor": 19.5,
+          "detalle": "2026-09-26: 19 · 2026-09-27: 20"
+        }
       },
       "trabajadores": {
-        "o1": null,
+        "o1": {
+          "n": 7,
+          "media": 2.29,
+          "de": 0.89,
+          "cv": 39.0
+        },
         "o2": {
           "n": 7,
           "media": 4.29,
           "de": 0.36,
           "cv": 8.3
+        },
+        "comparacion": {
+          "prueba": "t de Student pareada",
+          "d_media": 2.0,
+          "t": 6.48,
+          "gl": 6,
+          "t_critica": 2.447,
+          "p": 0.000641,
+          "d_cohen": 2.45,
+          "significativa": true
         }
       }
     },
@@ -211,13 +336,43 @@
         20,
         21
       ],
-      "objetivo_o2": {
-        "valor": 33.6,
+      "objetivo": {
         "unidad": "%",
         "formula": "(Sugerencias aceptadas / mostradas) × 100",
         "meta": "25 % o más (C-15)",
         "cumple": true,
-        "detalle": "41 de 122 sugerencias"
+        "o1": {
+          "valor": null,
+          "detalle": "No aplica: el método tradicional no hace sugerencias"
+        },
+        "o2": {
+          "valor": 33.6,
+          "detalle": "41 de 122 sugerencias"
+        }
+      },
+      "trabajadores": {
+        "o1": {
+          "n": 7,
+          "media": 1.86,
+          "de": 0.9,
+          "cv": 48.4
+        },
+        "o2": {
+          "n": 7,
+          "media": 4.24,
+          "de": 0.46,
+          "cv": 10.9
+        },
+        "comparacion": {
+          "prueba": "t de Student pareada",
+          "d_media": 2.38,
+          "t": 5.75,
+          "gl": 6,
+          "t_critica": 2.447,
+          "p": 0.00121,
+          "d_cohen": 2.17,
+          "significativa": true
+        }
       },
       "clientes": {
         "o1": {
@@ -233,21 +388,14 @@
           "cv": 9.2
         },
         "comparacion": {
-          "prueba": "t de Welch (muestras independientes)",
-          "t": 16.78,
-          "gl": 61.8,
-          "p": 1.11e-24,
-          "d_cohen": 3.75,
+          "prueba": "t de Student pareada",
+          "d_media": 2.08,
+          "t": 16.59,
+          "gl": 39,
+          "t_critica": 2.023,
+          "p": 2.91e-19,
+          "d_cohen": 2.62,
           "significativa": true
-        }
-      },
-      "trabajadores": {
-        "o1": null,
-        "o2": {
-          "n": 7,
-          "media": 4.24,
-          "de": 0.46,
-          "cv": 10.9
         }
       }
     },
@@ -261,13 +409,19 @@
         23,
         24
       ],
-      "objetivo_o2": {
-        "valor": 4.43,
+      "objetivo": {
         "unidad": "puntos (1–5)",
         "formula": "Σ puntuaciones / total de encuestas",
         "meta": "80 % o más con 4 o 5 en el ítem 24 (C-19)",
         "cumple": true,
-        "detalle": "85.0 % calificó con 4 o 5 la experiencia general"
+        "o1": {
+          "valor": 2.64,
+          "detalle": "22.5 % calificó con 4 o 5 la experiencia general"
+        },
+        "o2": {
+          "valor": 4.43,
+          "detalle": "85.0 % calificó con 4 o 5 la experiencia general"
+        }
       },
       "clientes": {
         "o1": {
@@ -283,11 +437,13 @@
           "cv": 9.4
         },
         "comparacion": {
-          "prueba": "t de Welch (muestras independientes)",
-          "t": 14.41,
-          "gl": 65.2,
-          "p": 6.24e-22,
-          "d_cohen": 3.22,
+          "prueba": "t de Student pareada",
+          "d_media": 1.79,
+          "t": 13.84,
+          "gl": 39,
+          "t_critica": 2.023,
+          "p": 1.25e-16,
+          "d_cohen": 2.19,
           "significativa": true
         }
       }
@@ -298,25 +454,131 @@
       "variable": "X",
       "items_trabajador": [],
       "items_cliente": [],
-      "objetivo_o2": {
-        "valor": 436.67,
+      "objetivo": {
         "unidad": "$ MXN",
         "formula": "Total de ingresos / total de ventas",
         "meta": "Ticket con sugerencia mayor que sin sugerencia (C-22)",
         "cumple": true,
-        "detalle": "Con sugerencia $492.77 · sin sugerencia $324.46"
+        "o1": {
+          "valor": 315.14,
+          "detalle": "36 ventas"
+        },
+        "o2": {
+          "valor": 436.67,
+          "detalle": "Con sugerencia $492.77 · sin sugerencia $324.46"
+        },
+        "comparacion": {
+          "prueba": "t de Welch",
+          "t": 5.16,
+          "p": 2.24e-06,
+          "significativa": true
+        }
       }
     }
   ],
+  "pearson_clientes_o2": {
+    "nombres": [
+      "Y-1",
+      "Y-2",
+      "X-1",
+      "X-2",
+      "Y total"
+    ],
+    "matriz": [
+      [
+        1.0,
+        0.215,
+        -0.093,
+        0.204,
+        0.668
+      ],
+      [
+        0.215,
+        1.0,
+        -0.073,
+        0.19,
+        0.87
+      ],
+      [
+        -0.093,
+        -0.073,
+        1.0,
+        -0.161,
+        -0.102
+      ],
+      [
+        0.204,
+        0.19,
+        -0.161,
+        1.0,
+        0.248
+      ],
+      [
+        0.668,
+        0.87,
+        -0.102,
+        0.248,
+        1.0
+      ]
+    ]
+  },
+  "regresion": {
+    "clientes": {
+      "predictores": "X-1 y X-2",
+      "n": 40,
+      "coeficientes": [
+        3.778,
+        -0.063,
+        0.218
+      ],
+      "p_coeficientes": [
+        0.000635,
+        0.693,
+        0.149
+      ],
+      "r": 0.255,
+      "r2": 0.065,
+      "r2_ajustado": 0.015,
+      "f": 1.29,
+      "gl": [
+        2,
+        37
+      ],
+      "p": 0.287,
+      "significativo": false
+    },
+    "trabajadores": {
+      "predictores": "X-1",
+      "n": 7,
+      "coeficientes": [
+        2.961,
+        0.35
+      ],
+      "p_coeficientes": [
+        0.0225,
+        0.162
+      ],
+      "r": 0.592,
+      "r2": 0.35,
+      "r2_ajustado": 0.22,
+      "f": 2.69,
+      "gl": [
+        1,
+        5
+      ],
+      "p": 0.162,
+      "significativo": false
+    }
+  },
   "items": [
     {
       "n": 1,
       "texto": "Registrar y confirmar un pedido me toma poco tiempo.",
       "informante": "Trabajador",
       "indicador": "Y-1",
-      "media_o1": null,
+      "media_o1": 2.71,
       "media_o2": 4.43,
-      "fav_o1": null,
+      "fav_o1": 14.3,
       "fav_o2": 85.7
     },
     {
@@ -324,9 +586,9 @@
       "texto": "Puedo capturar un pedido completo (cliente, cortes, peso y forma de entrega) en pocos pasos.",
       "informante": "Trabajador",
       "indicador": "Y-1",
-      "media_o1": null,
+      "media_o1": 2.57,
       "media_o2": 4.71,
-      "fav_o1": null,
+      "fav_o1": 14.3,
       "fav_o2": 100.0
     },
     {
@@ -334,9 +596,9 @@
       "texto": "Los clientes esperan poco tiempo para que su pedido quede confirmado.",
       "informante": "Trabajador",
       "indicador": "Y-1",
-      "media_o1": null,
+      "media_o1": 2.86,
       "media_o2": 4.57,
-      "fav_o1": null,
+      "fav_o1": 28.6,
       "fav_o2": 100.0
     },
     {
@@ -374,9 +636,9 @@
       "texto": "Los pedidos que preparo coinciden con lo que el cliente solicitó (tipo de corte, peso y empaque).",
       "informante": "Trabajador",
       "indicador": "Y-2",
-      "media_o1": null,
+      "media_o1": 2.57,
       "media_o2": 4.29,
-      "fav_o1": null,
+      "fav_o1": 0.0,
       "fav_o2": 85.7
     },
     {
@@ -384,9 +646,9 @@
       "texto": "La información del pedido llega completa y clara, por lo que casi no necesito volver a preguntar al cliente.",
       "informante": "Trabajador",
       "indicador": "Y-2",
-      "media_o1": null,
+      "media_o1": 2.43,
       "media_o2": 4.57,
-      "fav_o1": null,
+      "fav_o1": 0.0,
       "fav_o2": 100.0
     },
     {
@@ -394,9 +656,9 @@
       "texto": "Recibimos pocos reclamos o devoluciones por pedidos equivocados.",
       "informante": "Trabajador",
       "indicador": "Y-2",
-      "media_o1": null,
+      "media_o1": 2.29,
       "media_o2": 4.57,
-      "fav_o1": null,
+      "fav_o1": 0.0,
       "fav_o2": 100.0
     },
     {
@@ -434,9 +696,9 @@
       "texto": "En horas pico y fines de semana logro atender los pedidos sin que se me acumulen.",
       "informante": "Trabajador",
       "indicador": "Y-3",
-      "media_o1": null,
+      "media_o1": 2.57,
       "media_o2": 3.86,
-      "fav_o1": null,
+      "fav_o1": 14.3,
       "fav_o2": 71.4
     },
     {
@@ -444,9 +706,9 @@
       "texto": "Puedo organizar mi turno y priorizar los pedidos con facilidad.",
       "informante": "Trabajador",
       "indicador": "Y-3",
-      "media_o1": null,
+      "media_o1": 2.14,
       "media_o2": 4.57,
-      "fav_o1": null,
+      "fav_o1": 14.3,
       "fav_o2": 100.0
     },
     {
@@ -454,9 +716,9 @@
       "texto": "El equipo completa los pedidos del día sin retrasos.",
       "informante": "Trabajador",
       "indicador": "Y-3",
-      "media_o1": null,
+      "media_o1": 2.14,
       "media_o2": 4.43,
-      "fav_o1": null,
+      "fav_o1": 14.3,
       "fav_o2": 100.0
     },
     {
@@ -464,9 +726,9 @@
       "texto": "Al capturar un pedido, la aplicación me muestra las compras y preferencias anteriores del cliente.",
       "informante": "Trabajador",
       "indicador": "X-1",
-      "media_o1": null,
+      "media_o1": 1.86,
       "media_o2": 4.14,
-      "fav_o1": null,
+      "fav_o1": 0.0,
       "fav_o2": 71.4
     },
     {
@@ -474,9 +736,9 @@
       "texto": "Las sugerencias de cortes o complementos que muestra la aplicación son adecuadas para cada cliente.",
       "informante": "Trabajador",
       "indicador": "X-1",
-      "media_o1": null,
+      "media_o1": 1.57,
       "media_o2": 4.14,
-      "fav_o1": null,
+      "fav_o1": 0.0,
       "fav_o2": 100.0
     },
     {
@@ -484,9 +746,9 @@
       "texto": "Los clientes aceptan con frecuencia las sugerencias que les hago desde la aplicación.",
       "informante": "Trabajador",
       "indicador": "X-1",
-      "media_o1": null,
+      "media_o1": 2.14,
       "media_o2": 4.43,
-      "fav_o1": null,
+      "fav_o1": 14.3,
       "fav_o2": 100.0
     },
     {
