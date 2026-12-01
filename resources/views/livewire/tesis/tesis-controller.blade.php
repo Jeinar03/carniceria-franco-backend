@@ -85,6 +85,15 @@
                             <h5>{{ $ind['nombre'] }}</h5>
                         </div>
 
+                        <dl class="tesis-ficha">
+                            <dt>Variable</dt><dd>{{ $ind['variable_nombre'] }}</dd>
+                            <dt>Tipo · escala</dt><dd>{{ $ind['tipo_escala'] }}</dd>
+                            <dt>Fórmula</dt><dd>{{ $obj['formula'] }}</dd>
+                            <dt>Instrumento</dt><dd>{{ $ind['instrumento'] }}</dd>
+                            <dt>Ítems Likert</dt><dd>{{ $ind['items'] }}</dd>
+                            <dt>Criterios de cotejo</dt><dd>{{ $ind['criterios'] }}</dd>
+                        </dl>
+
                         <div class="tesis-bloque">
                             <div class="tesis-bloque-titulo">Dato del proceso</div>
                             <div class="tesis-antes-despues">
@@ -93,7 +102,7 @@
                                 <div><small>O₂ Después</small><strong>{{ $valorObj($obj['o2']['valor'], $obj['unidad']) }}</strong></div>
                                 <span class="tesis-meta {{ $obj['cumple'] ? 'tesis-cumple' : 'tesis-no-cumple' }}">{{ $obj['cumple'] ? 'Cumple' : 'No cumple' }}</span>
                             </div>
-                            <small class="d-block">{{ $obj['formula'] }} · Meta: {{ $obj['meta'] }}</small>
+                            <small class="d-block">Meta: {{ $obj['meta'] }}</small>
                             <small class="d-block text-muted">O₂: {{ $obj['o2']['detalle'] }}</small>
                             @isset($obj['comparacion'])
                                 <small class="d-block text-muted">{{ $obj['comparacion']['prueba'] }}: t = {{ $fmt($obj['comparacion']['t']) }}, p {{ $pv($obj['comparacion']['p']) }}</small>
@@ -205,6 +214,9 @@
         .tesis-clave { font-weight: 800; font-size: 12px; padding: 3px 8px; border-radius: 6px; color: #fff; }
         .tesis-var-y { background: #3B3F5C; }
         .tesis-var-x { background: #b8322a; }
+        .tesis-ficha { display: grid; grid-template-columns: 112px 1fr; gap: 2px 8px; margin: 0; font-size: 12px; }
+        .tesis-ficha dt { color: #6b6f82; font-weight: 600; }
+        .tesis-ficha dd { margin: 0; color: #1b1e2e; }
         .tesis-bloque { border-top: 1px solid #eee; padding-top: 10px; margin-top: 10px; }
         .tesis-bloque-titulo { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #6b6f82; margin-bottom: 6px; }
         .tesis-antes-despues { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }

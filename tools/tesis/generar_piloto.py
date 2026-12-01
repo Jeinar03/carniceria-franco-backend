@@ -1,6 +1,9 @@
 """Arma el libro de la medicion O1 con el mismo formato que el libro de O2.
 
-Uso: python -I tools/tesis/generar_piloto.py ANTES.xlsx LIBRO_O2.xlsx SALIDA.xlsx
+Uso: python -I tools/tesis/generar_piloto.py ANTES.xlsx LIBRO_O2.xlsx SALIDA_O1.xlsx [SALIDA_O2.xlsx]
+
+Con SALIDA_O2 tambien guarda una copia del libro de O2 con las hojas Indicadores
+y Lista de cotejo ordenadas igual (los datos no cambian).
 
 Toma el libro de O2 como plantilla (hojas Supuestos, Indicadores, Clientes,
 Trabajadores, Lista de cotejo y Diccionario, con sus formulas y formato) y
@@ -110,7 +113,73 @@ def pedidos_o1(rng):
     return filas
 
 
-def main(antes, plantilla, salida):
+# Tabla 11 del protocolo: una fila por indicador
+TABLA_11 = [
+    ('Y-1 · Tiempo medio de atención', 'Σ tiempos de atención / total de pedidos', '=AVERAGE(Clientes!$F$2:$F$41)', 'min',
+     'Cuantitativa continua · minutos', 'Hoja de cronometraje (O₁); created_at → confirmed_at (O₂)', '1–6', 'C-1 a C-4'),
+    ('Y-2 · Tasa de errores en pedidos', '(Pedidos con error / total procesados) × 100', '=SUM(Clientes!$H$2:$H$41)/COUNTA(Clientes!$A$2:$A$41)', '%',
+     'Cuantitativa continua · %', 'Bitácora de incidencias y cancelaciones', '7–12', 'C-5 a C-8'),
+    ('Y-3 · Volumen de pedidos gestionados', 'Conteo de folios con estatus "completada" por día', '=AVERAGE(C14:C15)', 'pedidos/día',
+     'Cuantitativa discreta · pedidos/día', 'Libreta y notas (O₁); reporte del sistema (O₂)', '13–15', 'C-9 a C-12'),
+    ('X-1 · Aceptación de sugerencias', '(Sugerencias aceptadas / mostradas) × 100', '=IFERROR(SUM(Clientes!$J$2:$J$41)/SUM(Clientes!$I$2:$I$41),"No aplica")', '%',
+     'Cuantitativa continua · %', 'Tabla sale_details (is_suggested = 1)', '16–21', 'C-13 a C-16'),
+    ('X-2 · Satisfacción del cliente', 'Σ puntuaciones / total de encuestas', '=AVERAGE(Clientes!$U$2:$W$41)', 'puntos (1–5)',
+     'Cualitativa ordinal · Likert 1–5', 'Cuestionario de satisfacción', '22–24', 'C-17 a C-20'),
+    ('X-3 · Ticket promedio', 'Total de ingresos / total de ventas', '=SUMIF(Clientes!$G$2:$G$41,"Completada",Clientes!$K$2:$K$41)/COUNTIF(Clientes!$G$2:$G$41,"Completada")', '$ MXN',
+     'Cuantitativa continua · $ MXN', 'Notas de venta (O₁); tabla sales (O₂)', '—', 'C-21 a C-23'),
+]
+CRITERIOS = [
+    ('C-3', 'El tiempo desde que la comanda entra hasta que se confirma es inferior a 5 minutos', '=Indicadores!C4', '=IF(D4<5,"Sí","No")'),
+    ('C-8', 'La tasa de pedidos cancelados o con reclamo no supera el 5 %', '=Indicadores!C5', '=IF(D5<=0.05,"Sí","No")'),
+    ('C-11', 'Promedio de 30 a 35 pedidos completos por jornada', '=Indicadores!C6', '=IF(AND(D6>=30,D6<=35),"Sí","No")'),
+    ('C-15', 'Al menos 1 de cada 4 sugerencias mostradas (≥ 25 %) se convierte en compra', '=Indicadores!C7', '=IF(ISNUMBER(D7),IF(D7>=0.25,"Sí","No"),"No aplica")'),
+    ('C-19', 'Al menos el 80 % de los encuestados da 4 o 5 en la evaluación global (ítem 24)',
+     '=COUNTIF(Clientes!$W$2:$W$41,">=4")/COUNT(Clientes!$W$2:$W$41)', '=IF(D8>=0.8,"Sí","No")'),
+    ('C-22', 'Los pedidos con al menos un producto sugerido tienen un ticket promedio mayor que los que no',
+     '=IFERROR(AVERAGEIFS(Clientes!$K$2:$K$41,Clientes!$G$2:$G$41,"Completada",Clientes!$J$2:$J$41,">0")-AVERAGEIFS(Clientes!$K$2:$K$41,Clientes!$G$2:$G$41,"Completada",Clientes!$J$2:$J$41,0),"No aplica")',
+     '=IF(ISNUMBER(D9),IF(D9>0,"Sí","No"),"No aplica")'),
+]
+
+
+def ordenar_indicadores(libro, titulo_cotejo):
+    """Deja la hoja Indicadores con los 6 de la Tabla 11 y la lista de cotejo con sus criterios."""
+    from copy import copy
+    ws = libro['Indicadores']
+    formatos = {'min': ws['C4'].number_format, '%': ws['C5'].number_format, 'pedidos/día': ws['C6'].number_format,
+                'puntos (1–5)': ws['C8'].number_format, '$ MXN': ws['C10'].number_format}
+    cab = ws['D3']
+    for col, txt, ancho in (('E', 'Tipo · escala', 30), ('F', 'Instrumento', 46), ('G', 'Ítems Likert', 12), ('H', 'Criterios de cotejo', 16)):
+        c = ws[f'{col}3']
+        c.value = txt
+        c.font, c.fill, c.alignment, c.border = copy(cab.font), copy(cab.fill), copy(cab.alignment), copy(cab.border)
+        ws.column_dimensions[col].width = ancho
+    for n, fila in enumerate(TABLA_11):
+        for k, v in enumerate(fila):
+            c = ws.cell(4 + n, 1 + k)
+            c.value = v
+            if k >= 4:
+                c.font, c.border, c.alignment = copy(ws.cell(4, 2).font), copy(ws.cell(4, 2).border), copy(ws.cell(4, 2).alignment)
+        ws.cell(4 + n, 3).number_format = formatos[fila[3]]
+    for f in range(10, 13):
+        for col in range(1, 9):
+            c = ws.cell(f, col)
+            c.value = None
+            c.fill = openpyxl.styles.PatternFill(fill_type=None)
+            c.border = openpyxl.styles.Border()
+
+    ws = libro['Lista de cotejo']
+    ws['A1'].value = titulo_cotejo
+    ws['B3'].value = 'Criterio'
+    for n, (crit, texto, valor, cumple) in enumerate(CRITERIOS):
+        ws.cell(4 + n, 2).value = crit
+        ws.cell(4 + n, 3).value = texto
+        ws.cell(4 + n, 4).value = valor
+        ws.cell(4 + n, 5).value = cumple
+    ws['D8'].number_format = '0.0%'
+    ws['A11'].value = 'Nota: C-22 compara la diferencia de tickets ($ con sugerencia − $ sin sugerencia). Los demás criterios de la lista requieren observación directa.'
+
+
+def main(antes, plantilla, salida, salida_o2=None):
     rng = random.Random(SEMILLA)
     trab = trabajadores_o1(rng)
     pedidos = pedidos_o1(rng)
@@ -146,17 +215,6 @@ def main(antes, plantilla, salida):
     ws = libro['Indicadores']
     ws['B14'].value = datetime(2026, 9, 19)
     ws['B15'].value = datetime(2026, 9, 20)
-    # En el metodo tradicional no hay sugerencias: X-1 no aplica
-    ws['C7'].value = '=IFERROR(SUM(Clientes!$J$2:$J$41)/SUM(Clientes!$I$2:$I$41),"No aplica")'
-    ws['C11'].value = '=IFERROR(AVERAGEIFS(Clientes!$K$2:$K$41,Clientes!$G$2:$G$41,"Completada",Clientes!$J$2:$J$41,">0"),"No aplica")'
-
-    ws = libro['Lista de cotejo']
-    ws['A1'].value = 'LISTA DE COTEJO · criterios verificables · medición O₁ (método tradicional)'
-    ws['D7'].value = '=Indicadores!C7'
-    ws['E7'].value = '=IF(ISNUMBER(D7),IF(D7>=0.25,"Sí","No"),"No aplica")'
-    ws['D9'].value = '=IFERROR(Indicadores!C11-Indicadores!C12,"No aplica")'
-    ws['E9'].value = '=IF(ISNUMBER(D9),IF(D9>0,"Sí","No"),"No aplica")'
-
     ws = libro['Supuestos']
     textos = [
         ('RECOLECCIÓN DE DATOS · Medición O₁ (método tradicional) · carnicería', None),
@@ -179,8 +237,15 @@ def main(antes, plantilla, salida):
         ws.cell(fila, 1).value = None
         ws.cell(fila, 2).value = None
 
+    ordenar_indicadores(libro, 'LISTA DE COTEJO · criterios verificables · medición O₁ (método tradicional)')
     libro.save(salida)
+
+    # Libro O2: mismos datos, solo se ordenan las hojas Indicadores y Lista de cotejo
+    if salida_o2:
+        libro = openpyxl.load_workbook(plantilla)
+        ordenar_indicadores(libro, 'LISTA DE COTEJO · criterios verificables · medición O₂ (sistema web)')
+        libro.save(salida_o2)
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

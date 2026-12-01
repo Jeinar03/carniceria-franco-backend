@@ -59,7 +59,13 @@ class TesisDatosTest extends TestCase
             $this->assertArrayHasKey('valor', $ind['objetivo']['o1']);
             $this->assertArrayHasKey('valor', $ind['objetivo']['o2']);
             $this->assertArrayHasKey('meta', $ind['objetivo']);
+            // Ficha de la Tabla 11 del protocolo
+            foreach (['variable_nombre', 'tipo_escala', 'instrumento', 'items', 'criterios'] as $campo) {
+                $this->assertNotEmpty($ind[$campo], "{$ind['clave']} sin $campo");
+            }
         }
+        $this->assertSame('C-1 a C-4', $datos['indicadores'][0]['criterios']);
+        $this->assertSame('1–6', $datos['indicadores'][0]['items']);
 
         // O1 y O2 completos para los dos informantes (7 trabajadores y 40 clientes)
         $this->assertSame(7, $datos['muestras']['trabajadores_o1']);

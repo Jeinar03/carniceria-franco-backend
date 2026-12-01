@@ -57,6 +57,17 @@ INDICADORES = [
     ('X-2', 'Satisfacción del cliente', 'X', [], [22, 23, 24]),
     ('X-3', 'Ticket promedio', 'X', [], []),
 ]
+# Ficha de la Tabla 11 del protocolo
+VARIABLES = {'Y': 'Dependiente (Y): optimización del proceso de toma de pedidos',
+             'X': 'Independiente (X): aplicación web en la nube con hiperpersonalización'}
+FICHA = {
+    'Y-1': ('Cuantitativa continua · minutos', 'Hoja de cronometraje (O₁); created_at → confirmed_at (O₂)', '1–6', 'C-1 a C-4'),
+    'Y-2': ('Cuantitativa continua · %', 'Bitácora de incidencias y cancelaciones', '7–12', 'C-5 a C-8'),
+    'Y-3': ('Cuantitativa discreta · pedidos/día', 'Libreta y notas (O₁); reporte del sistema (O₂)', '13–15', 'C-9 a C-12'),
+    'X-1': ('Cuantitativa continua · %', 'Tabla sale_details (is_suggested = 1)', '16–21', 'C-13 a C-16'),
+    'X-2': ('Cualitativa ordinal · Likert 1–5', 'Cuestionario de satisfacción', '22–24', 'C-17 a C-20'),
+    'X-3': ('Cuantitativa continua · $ MXN', 'Notas de venta (O₁); tabla sales (O₂)', '—', 'C-21 a C-23'),
+}
 CLI = [4, 5, 6, 10, 11, 12, 19, 20, 21, 22, 23, 24]
 TRA = [1, 2, 3, 7, 8, 9, 13, 14, 15, 16, 17, 18]
 Y_TOTAL = {'clientes': [4, 5, 6, 10, 11, 12], 'trabajadores': [1, 2, 3, 7, 8, 9, 13, 14, 15]}
@@ -208,8 +219,10 @@ def main(libro_o1, libro_o2, salida):
             obj['comparacion'] = welch(ob1['tiempos'], ob2['tiempos'])
         if clave == 'X-3':
             obj['comparacion'] = welch(ob1['tickets'], ob2['tickets'])
-        ind = {'clave': clave, 'nombre': nombre, 'variable': var, 'items_trabajador': it_t,
-               'items_cliente': it_c, 'objetivo': obj}
+        tipo, instrumento, items_ficha, criterios = FICHA[clave]
+        ind = {'clave': clave, 'nombre': nombre, 'variable': var, 'variable_nombre': VARIABLES[var],
+               'tipo_escala': tipo, 'instrumento': instrumento, 'items': items_ficha, 'criterios': criterios,
+               'items_trabajador': it_t, 'items_cliente': it_c, 'objetivo': obj}
         for g, items in (('trabajadores', it_t), ('clientes', it_c)):
             if items:
                 a, b = puntaje(grupos[g][0], items), puntaje(grupos[g][1], items)
