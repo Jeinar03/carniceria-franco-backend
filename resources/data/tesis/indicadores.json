@@ -142,8 +142,8 @@
         },
         "comparacion": {
           "prueba": "t de Welch",
-          "t": -9.83,
-          "p": 3.25e-14,
+          "t": -9.82,
+          "p": 3.31e-14,
           "significativa": true
         }
       },

@@ -1,10 +1,12 @@
 """Genera resources/data/tesis/indicadores.json desde los libros de la prueba piloto.
 
-Uso: python -I tools/tesis/generar_indicadores.py ANTES.xlsx DESPUES.xlsx PILOTO.xlsx SALIDA.json
+Uso: python -I tools/tesis/generar_indicadores.py LIBRO_O1.xlsx LIBRO_O2.xlsx SALIDA.json
 
-- ANTES.xlsx: encuesta O1 a clientes (columnas Í4 ... Í24).
-- DESPUES.xlsx: libro O2 con las hojas Clientes y Trabajadores.
-- PILOTO.xlsx: complemento O1 (hojas Trabajadores O1 y Pedidos O1), de generar_piloto.py.
+Los dos libros tienen el mismo formato (hojas Clientes y Trabajadores):
+- LIBRO_O1.xlsx: metodo tradicional, armado con generar_piloto.py.
+- LIBRO_O2.xlsx: sistema web (40 clientes y 7 trabajadores).
+Los tiempos y las fechas se calculan con created_at y confirmed_at, igual que
+las formulas del libro, para no depender de valores ya calculados por Excel.
 
 Sigue el modelo estadistico del protocolo (3.6 y Tabla 17): alfa de Cronbach,
 media/DE/CV, % favorable por item, Pearson y regresion con O2, y t de Student
@@ -142,10 +144,9 @@ def objetivos(pedidos, clientes_likert=None):
     sin_sug = [r['Ticket ($ MXN)'] for r in pedidos if (r['Ticket ($ MXN)'] or 0) > 0 and not r['Sugerencias aceptadas']]
     por_dia = {}
     for r in completadas:
-        f = r['Fecha']
-        clave = f.date().isoformat() if hasattr(f, 'date') else str(f)[:10]
+        clave = r['created_at'].date().isoformat()
         por_dia[clave] = por_dia.get(clave, 0) + 1
-    tiempos = [float(r['Tiempo de atención (min)']) for r in pedidos]
+    tiempos = [round((r['confirmed_at'] - r['created_at']).total_seconds() / 60, 2) for r in pedidos]
     return {
         'tiempos': tiempos, 'tickets': ventas, 'fechas': sorted(por_dia),
         'Y-1': {'valor': r2(st.mean(tiempos)), 'detalle': f'{total} pedidos cronometrados'},
@@ -162,15 +163,15 @@ def objetivos(pedidos, clientes_likert=None):
     }
 
 
-def main(antes, despues, piloto, salida):
-    o1c = [items_de(r) for r in filas(openpyxl.load_workbook(antes, data_only=True).worksheets[0])]
-    libro = openpyxl.load_workbook(despues, data_only=True)
-    ped2 = filas(libro['Clientes'])
+def main(libro_o1, libro_o2, salida):
+    lib1 = openpyxl.load_workbook(libro_o1, data_only=True)
+    ped1 = filas(lib1['Clientes'])
+    o1c = [items_de(r) for r in ped1]
+    o1t = [items_de(r) for r in filas(lib1['Trabajadores'])]
+    lib2 = openpyxl.load_workbook(libro_o2, data_only=True)
+    ped2 = filas(lib2['Clientes'])
     o2c = [items_de(r) for r in ped2]
-    o2t = [items_de(r) for r in filas(libro['Trabajadores'])]
-    lib_p = openpyxl.load_workbook(piloto, data_only=True)
-    o1t = [items_de(r) for r in filas(lib_p['Trabajadores O1'])]
-    ped1 = filas(lib_p['Pedidos O1'])
+    o2t = [items_de(r) for r in filas(lib2['Trabajadores'])]
 
     grupos = {'clientes': (o1c, o2c), 'trabajadores': (o1t, o2t)}
 
@@ -273,4 +274,4 @@ def main(antes, despues, piloto, salida):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:4])

@@ -1,12 +1,15 @@
-"""Genera el complemento piloto de la medicion O1 que no estaba en los libros.
+"""Arma el libro de la medicion O1 con el mismo formato que el libro de O2.
 
-Uso: python -I tools/tesis/generar_piloto.py SALIDA.xlsx
+Uso: python -I tools/tesis/generar_piloto.py ANTES.xlsx LIBRO_O2.xlsx SALIDA.xlsx
 
-Crea dos hojas, con semilla fija para que siempre salga lo mismo:
-- Trabajadores O1: los 7 trabajadores (T1..T7) con los 12 items Likert,
-  ajustados a las medias y porcentajes favorables O1 del protocolo (Tablas 19 y 20).
-- Pedidos O1: 40 pedidos del metodo tradicional en 2 jornadas (cronometraje,
-  bitacora de errores y ticket), con la misma estructura que la hoja Clientes de O2.
+Toma el libro de O2 como plantilla (hojas Supuestos, Indicadores, Clientes,
+Trabajadores, Lista de cotejo y Diccionario, con sus formulas y formato) y
+cambia solo los datos:
+- Clientes: los 40 pedidos del metodo tradicional (cronometraje, bitacora y
+  ticket) con las respuestas de la encuesta Antes tal cual (CLI-01 = C01).
+- Trabajadores: los 7 trabajadores (T1..T7) con los 12 items de O1,
+  ajustados a las medias y porcentajes favorables O1 del protocolo.
+Semilla fija: siempre salen los mismos datos.
 """
 import math
 import random
@@ -96,7 +99,7 @@ def pedidos_o1(rng):
             'Trabajador': f'T{rng.randint(1, 7)}',
             'Fecha': dia,
             'Hora de llegada': llegada,
-            'Hora de confirmacion': llegada + timedelta(minutes=minutos),
+            'Hora de confirmacion': llegada + timedelta(seconds=round(minutos * 60)),
             'Tiempo de atención (min)': round(minutos, 2),
             'Estatus': 'Cancelada' if cancelado else 'Completada',
             'Pedido con error (1=sí)': 1 if (n in errores or cancelado) else 0,
@@ -107,40 +110,77 @@ def pedidos_o1(rng):
     return filas
 
 
-def main(salida):
+def main(antes, plantilla, salida):
     rng = random.Random(SEMILLA)
     trab = trabajadores_o1(rng)
     pedidos = pedidos_o1(rng)
 
-    libro = openpyxl.Workbook()
-    hoja = libro.active
-    hoja.title = 'Trabajadores O1'
-    hoja.append(['ID', 'Trabajador'] + [f'Ítem {i}' for i in TRA])
-    for n, f in enumerate(trab, start=1):
-        hoja.append([f'T{n}', f'Trabajador {n}'] + [f[i] for i in TRA])
+    hoja_antes = openpyxl.load_workbook(antes, data_only=True).worksheets[0]
+    filas_antes = [r for r in hoja_antes.iter_rows(values_only=True) if r and r[0]]
+    cab = [str(h) for h in filas_antes[0]]
+    cli_items = [4, 5, 6, 10, 11, 12, 19, 20, 21, 22, 23, 24]
+    respuestas = [[r[cab.index(f'Í{i}')] for i in cli_items] for r in filas_antes[1:]]
 
-    hoja = libro.create_sheet('Pedidos O1')
-    cab = list(pedidos[0].keys())
-    hoja.append(cab)
-    for p in pedidos:
-        hoja.append([p[c] for c in cab])
+    libro = openpyxl.load_workbook(plantilla)
 
-    hoja = libro.create_sheet('Supuestos')
-    for fila in [
-        ['Prueba piloto · complemento de la medición O₁ (método tradicional)', ''],
-        ['Trabajadores', '7 (censo), mismos T1–T7 de O₂'],
-        ['Ítems de trabajadores', '1–3, 7–9, 13–18 (escala 1–5)'],
-        ['Medias O₁ por indicador', 'Y-1 2.71 · Y-2 2.43 · Y-3 2.29 · X-1 1.86 (Tabla 19 del protocolo)'],
-        ['Pedidos', '40 en 2 jornadas: 19 y 20 de septiembre de 2026'],
-        ['Tiempo de atención', 'Lognormal, mediana ≈ 8.2 min, de 2.5 a 30 min (cronómetro)'],
-        ['Errores', '6 de 40 pedidos: 2 con error de corte o peso y 4 cancelados'],
-        ['Sugerencias', 'No aplica en el método tradicional'],
-        ['Ticket', 'Normal(μ = $330, σ = $85); pedido cancelado = $0'],
-        ['Semilla', str(SEMILLA)],
-    ]:
-        hoja.append(fila)
+    ws = libro['Clientes']
+    for n, (p, resp) in enumerate(zip(pedidos, respuestas)):
+        fila = n + 2
+        ws.cell(fila, 1).value = f'C{n + 1:02d}'
+        ws.cell(fila, 2).value = p['Trabajador']
+        ws.cell(fila, 4).value = p['Hora de llegada']
+        ws.cell(fila, 5).value = p['Hora de confirmacion']
+        ws.cell(fila, 7).value = p['Estatus']
+        ws.cell(fila, 8).value = p['Pedido con error (1=sí)']
+        ws.cell(fila, 9).value = 0
+        ws.cell(fila, 10).value = 0
+        ws.cell(fila, 11).value = p['Ticket ($ MXN)']
+        for k, v in enumerate(resp):
+            ws.cell(fila, 12 + k).value = int(v)
+
+    ws = libro['Trabajadores']
+    for n, f in enumerate(trab):
+        for k, i in enumerate(TRA):
+            ws.cell(n + 2, 6 + k).value = f[i]
+
+    ws = libro['Indicadores']
+    ws['B14'].value = datetime(2026, 9, 19)
+    ws['B15'].value = datetime(2026, 9, 20)
+    # En el metodo tradicional no hay sugerencias: X-1 no aplica
+    ws['C7'].value = '=IFERROR(SUM(Clientes!$J$2:$J$41)/SUM(Clientes!$I$2:$I$41),"No aplica")'
+    ws['C11'].value = '=IFERROR(AVERAGEIFS(Clientes!$K$2:$K$41,Clientes!$G$2:$G$41,"Completada",Clientes!$J$2:$J$41,">0"),"No aplica")'
+
+    ws = libro['Lista de cotejo']
+    ws['A1'].value = 'LISTA DE COTEJO · criterios verificables · medición O₁ (método tradicional)'
+    ws['D7'].value = '=Indicadores!C7'
+    ws['E7'].value = '=IF(ISNUMBER(D7),IF(D7>=0.25,"Sí","No"),"No aplica")'
+    ws['D9'].value = '=IFERROR(Indicadores!C11-Indicadores!C12,"No aplica")'
+    ws['E9'].value = '=IF(ISNUMBER(D9),IF(D9>0,"Sí","No"),"No aplica")'
+
+    ws = libro['Supuestos']
+    textos = [
+        ('RECOLECCIÓN DE DATOS · Medición O₁ (método tradicional) · carnicería', None),
+        ('Clientes ', 40),
+        ('Trabajadores ', 7),
+        ('Jornadas', 2),
+        ('Fechas de las jornadas', '19 y 20 de septiembre de 2026 (sábado y domingo)'),
+        ('Tiempo de atención', 'Cronómetro: lognormal, mediana ≈ 8.2 min, limitada a 2.5–30 min (escala del instrumento: 0–30 min)'),
+        ('Errores/cancelaciones', '6 de 40 pedidos (2 con error de corte o peso y 4 cancelados por saturación)'),
+        ('Sugerencias', 'No aplica: el método tradicional no hace sugerencias'),
+        ('Ticket', 'Normal(μ = $330, σ = $85) (pesos MXN); pedido cancelado = $0'),
+        ('Escala Likert', '1 = Muy en desacuerdo / Muy insatisfecho … 5 = Muy de acuerdo / Muy satisfecho'),
+        ('Ítems de clientes', 'Encuesta Antes a clientes: 4, 5, 6, 10, 11, 12, 19, 20, 21, 22, 23, 24'),
+        ('Ítems de trabajadores', '1, 2, 3, 7, 8, 9, 13, 14, 15, 16, 17, 18'),
+    ]
+    for fila, (a, b) in enumerate(textos, start=1):
+        ws.cell(fila, 1).value = a
+        ws.cell(fila, 2).value = b
+    for fila in range(len(textos) + 1, ws.max_row + 1):
+        ws.cell(fila, 1).value = None
+        ws.cell(fila, 2).value = None
+
     libro.save(salida)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(*sys.argv[1:4])
