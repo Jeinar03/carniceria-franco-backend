@@ -105,6 +105,19 @@ class MenuConfig
                                 '<line x1="6" y1="20" x2="6" y2="14"></line>'
                             ]
                         ]
+                    ],
+                    [
+                        'url' => 'admin/estudio-o1-o2',
+                        'title' => 'Estudio O1 vs O2',
+                        'gradient' => 'linear-gradient(135deg, #f7971e 0%, #ffd200 100%)',
+                        'shadow' => 'rgba(247, 151, 30, 0.3)',
+                        'icon' => [
+                            'name' => 'feather-trending-up',
+                            'paths' => [
+                                '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>',
+                                '<polyline points="17 6 23 6 23 12"></polyline>'
+                            ]
+                        ]
                     ]
                 ]
             ],
