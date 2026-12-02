@@ -105,7 +105,20 @@ class MenuConfig
                                 '<line x1="6" y1="20" x2="6" y2="14"></line>'
                             ]
                         ]
-                    ],
+                    ]
+                ]
+            ],
+            [
+                'id' => 'estudio',
+                'title' => 'Estudio',
+                'icon' => [
+                    'viewBox' => '0 0 24 24',
+                    'paths' => [
+                        '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>',
+                        '<polyline points="17 6 23 6 23 12"></polyline>'
+                    ]
+                ],
+                'submenu' => [
                     [
                         'url' => 'admin/estudio-o1-o2',
                         'title' => 'Estudio O1 vs O2',
