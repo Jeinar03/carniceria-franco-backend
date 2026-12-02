@@ -43,8 +43,8 @@
             { name: 'Antes (O1)', data: g.satisfaccion.o1 },
             { name: 'Después (O2)', data: g.satisfaccion.o2 },
         ], pts, { yaxis: { min: 0, max: 5, labels: { formatter: pts } } });
-        barras('#chartTicket', g.ticket.labels, [{ name: 'Ticket promedio', data: g.ticket.valores }], mxn,
-            { colors: [ANTES, '#76d7c4', '#48c9b0', DESPUES] });
+        // Solo O1 contra O2 general (antes venia tambien O2 con y sin sugerencias).
+        barras('#chartTicket', antesDespues, [{ name: 'Ticket promedio', data: [g.ticket.valores[0], g.ticket.valores[2]] }], mxn);
     })();
 </script>
 @endpush

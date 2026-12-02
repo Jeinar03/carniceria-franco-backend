@@ -12,22 +12,8 @@
     $mediciones = ['o1' => $estudio['o1'], 'o2' => $estudio['o2']];
 @endphp
 <div>
-    <div class="row layout-top-spacing mt-4">
-        <div class="col-sm-12">
-            <div class="widget estudio-header">
-                <div>
-                    <h3 class="estudio-title mb-1">{{ $estudio['titulo'] }}</h3>
-                    <p class="estudio-subtitle mb-0">
-                        Antes: {{ $estudio['o1']['jornadas'] }} · Después: {{ $estudio['o2']['jornadas'] }}
-                    </p>
-                </div>
-                <span class="estudio-badge">Solo consulta · no modifica ventas ni pedidos</span>
-            </div>
-        </div>
-    </div>
-
     {{-- Indicadores oficiales O1 -> O2 --}}
-    <div class="row mt-3">
+    <div class="row layout-top-spacing mt-4">
         @foreach($estudio['indicadores'] as $fila)
             <div class="col-xl-4 col-md-6 col-sm-12 mb-3">
                 <div class="estudio-card">
@@ -110,7 +96,7 @@
                 <div class="tab-content pt-3">
                     @foreach($mediciones as $clave => $m)
                         <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="estudio-{{ $clave }}" role="tabpanel">
-                            <p class="estudio-subtitle-dark">Jornadas: {{ $m['jornadas'] }} · {{ count($m['clientes']) }} clientes · {{ count($m['trabajadores']) }} trabajadores</p>
+                            <p class="estudio-subtitle-dark">{{ count($m['clientes']) }} clientes · {{ count($m['trabajadores']) }} trabajadores</p>
 
                             <h5 class="estudio-seccion">Clientes</h5>
                             <div class="table-responsive">
@@ -176,11 +162,7 @@
     </div>
 
     <style>
-        .estudio-header { background: #3B3F5C; color: #fff; padding: 20px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-        .estudio-title { color: #fff; font-size: 24px; font-weight: 800; }
-        .estudio-subtitle { color: rgba(255,255,255,.78); font-size: 13px; }
         .estudio-subtitle-dark { color: #697086; font-size: 13px; }
-        .estudio-badge { background: rgba(255,255,255,.14); border-radius: 20px; font-size: 12px; font-weight: 700; padding: 6px 12px; }
         .estudio-card { background: #fff; border: 1px solid #e8eaf1; border-radius: 8px; padding: 18px; height: 100%; box-shadow: 0 2px 10px rgba(31,45,61,.06); }
         .estudio-label { color: #3B3F5C; display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; }
         .estudio-valores { align-items: baseline; display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 6px; }

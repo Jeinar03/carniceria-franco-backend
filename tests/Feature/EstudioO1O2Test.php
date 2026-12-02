@@ -44,7 +44,7 @@ class EstudioO1O2Test extends TestCase
         $escrituras = collect(DB::getQueryLog())->pluck('query')
             ->filter(fn ($sql) => preg_match('/^\s*(insert|update|delete)\b.*\b(sales|sale_details|products|clientes|customers)\b/i', $sql));
 
-        $this->assertStringContainsString('Estudio de indicadores O1 vs O2', $html);
+        $this->assertStringNotContainsString('septiembre de 2026', $html);
         $this->assertStringContainsString('Y-1 · Tiempo medio de atención', $html);
         $this->assertStringContainsString('id="chartTicket"', $html);
         $this->assertStringContainsString('CLI-40', $html);
