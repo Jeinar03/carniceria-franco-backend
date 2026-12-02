@@ -18,6 +18,7 @@ use App\Http\Livewire\Ventas\VentasController;
 use App\Http\Livewire\Sitio\SitioController;
 use App\Http\Livewire\Inventario\InventarioController;
 use App\Http\Livewire\Indicadores\IndicadoresController;
+use App\Http\Livewire\Estudio\EstudioController;
 use App\Http\Livewire\MercadoPago\MercadoPagoController as MercadoPagoLivewireController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -40,6 +41,7 @@ Route::middleware(['auth'])->group(function () {
             Route::get('productos', ProductosController::class);
             Route::get('inventario', InventarioController::class);
             Route::get('indicadores', IndicadoresController::class);
+            Route::get('estudio-o1-o2', EstudioController::class);
         });
 
         Route::prefix('clientes')->group(function () {
