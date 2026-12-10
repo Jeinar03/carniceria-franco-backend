@@ -31,12 +31,20 @@ class Sale extends Model
     const ENTREGA_RECOGER = 'recoger';
     const TIPOS_ENTREGA = [self::ENTREGA_MANDADITO, self::ENTREGA_RECOGER];
 
+    // Canal por el que llegó el pedido (columna `canal`).
+    const CANAL_WEB = 'web';
+    const CANAL_TELEFONO = 'telefono';
+    const CANAL_MOSTRADOR = 'mostrador';
+    const CANALES = [self::CANAL_WEB, self::CANAL_TELEFONO, self::CANAL_MOSTRADOR];
+    const CANALES_PANEL = [self::CANAL_MOSTRADOR, self::CANAL_TELEFONO];
+
     protected $fillable = [
         'customer_id',
         'folio',
         'fecha_venta',
         'fecha_entrega',
         'tipo_entrega',
+        'canal',
         'direccion_entrega',
         'referencias_entrega',
         'ubicacion_url',
@@ -130,6 +138,21 @@ class Sale extends Model
     public function indicadorRespuestas()
     {
         return $this->hasMany(IndicadorRespuesta::class, 'sale_id');
+    }
+
+    /**
+     * Etiqueta del canal para mostrar en el panel: [texto, clase del badge, icono].
+     */
+    public function canalEtiqueta(): array
+    {
+        switch ($this->canal) {
+            case self::CANAL_TELEFONO:
+                return ['Teléfono', 'badge-warning', 'fas fa-phone'];
+            case self::CANAL_MOSTRADOR:
+                return ['Mostrador', 'badge-dark', 'fas fa-cash-register'];
+            default:
+                return ['Web', 'badge-info', 'fas fa-globe'];
+        }
     }
 
     public function esParaRecoger(): bool
