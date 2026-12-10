@@ -62,6 +62,7 @@ class DespachosController extends Component
     // en cuanto se selecciona un cliente registrado; el usuario lo puede
     // corregir a mano en cualquier caso.
     public $createEntregadoMostrador = true;
+    public $createCanal = 'mostrador';
 
     // Alta rápida de cliente de mostrador (dentro del modal de Crear Orden)
     public $showNuevoCliente = false;
@@ -191,6 +192,9 @@ class DespachosController extends Component
         // Con cliente elegido (registrado o de alta rápida) ya no se asume;
         // el usuario puede seguir marcando la casilla a mano si aplica.
         $this->createEntregadoMostrador = empty($this->createCustomerId);
+        // Cliente General suele ser venta en mostrador; con cliente elegido lo
+        // más común es que haya pedido por teléfono. Se puede cambiar a mano.
+        $this->createCanal = empty($this->createCustomerId) ? Sale::CANAL_MOSTRADOR : Sale::CANAL_TELEFONO;
 
         if (empty($this->cart)) {
             return;
@@ -461,6 +465,7 @@ class DespachosController extends Component
                     'fecha_venta' => now(),
                     'fecha_entrega' => $this->createFechaEntrega ?: null,
                     'tipo_entrega' => $this->createTipoEntrega,
+                    'canal' => $this->createCanal,
                     'direccion_entrega' => $this->direccionParaGuardar($this->createTipoEntrega, $this->createDireccionEntrega),
                     'referencias_entrega' => $this->direccionParaGuardar($this->createTipoEntrega, $this->createReferenciasEntrega),
                     'ubicacion_url' => $this->direccionParaGuardar($this->createTipoEntrega, $this->createUbicacionUrl),
@@ -580,6 +585,7 @@ class DespachosController extends Component
         $this->createReferenciasEntrega = '';
         $this->createUbicacionUrl = '';
         $this->createEntregadoMostrador = true;
+        $this->createCanal = Sale::CANAL_MOSTRADOR;
         $this->productSearch = '';
         $this->cart = [];
         $this->showNuevoCliente = false;
@@ -1550,6 +1556,10 @@ class DespachosController extends Component
         // El credito se abona a la cuenta de un cliente real; no aplica a mostrador.
         if (!$this->createCustomerId && $this->createMetodoPago === 'credito') {
             return 'Selecciona un cliente para venta a credito';
+        }
+
+        if (!in_array($this->createCanal, Sale::CANALES_PANEL, true)) {
+            return 'Canal del pedido no valido';
         }
 
         if (!in_array($this->createTipoEntrega, Sale::TIPOS_ENTREGA, true)) {

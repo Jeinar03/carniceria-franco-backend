@@ -99,6 +99,7 @@
                         <thead style="background: #3B3F5C">
                             <tr>
                                 <th class="table-th text-center">FOLIO</th>
+                                <th class="table-th text-center">CANAL</th>
                                 <th class="table-th text-center">CLIENTE</th>
                                 <th class="table-th text-center">FECHA VENTA</th>
                                 <th class="table-th text-center">TOTAL</th>
@@ -145,6 +146,10 @@
                                                 <i class="fas fa-exclamation-triangle"></i> URGENTE
                                             </span>
                                         @endif
+                                    </td>
+                                    <td class="text-center">
+                                        @php [$canalTexto, $canalClase, $canalIcono] = $venta->canalEtiqueta(); @endphp
+                                        <span class="badge {{ $canalClase }}"><i class="{{ $canalIcono }}"></i> {{ $canalTexto }}</span>
                                     </td>
                                     <td class="text-center">
                                         <h6>{{ $venta->customer ? $venta->customer->nombre . ' ' . $venta->customer->apellido : 'Cliente General' }}</h6>
@@ -242,7 +247,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="8" class="text-center text-muted">
+                                    <td colspan="9" class="text-center text-muted">
                                         <h5>{{ $activeTab === 'programados' ? 'No hay pedidos programados para días posteriores' : 'No hay pedidos pendientes de despacho' }}</h5>
                                     </td>
                                 </tr>

@@ -62,6 +62,15 @@
                                 @endif
 
                                 <div class="form-group">
+                                    <label>Canal del pedido</label>
+                                    <select wire:model="createCanal" class="form-control">
+                                        <option value="mostrador">Mostrador</option>
+                                        <option value="telefono">Teléfono / WhatsApp</option>
+                                    </select>
+                                    <small class="text-muted d-block mt-1">Los pedidos de la tienda en línea se marcan como Web solos.</small>
+                                </div>
+
+                                <div class="form-group">
                                     <label>Método de pago</label>
                                     <select wire:model="createMetodoPago" class="form-control">
                                         <option value="efectivo">Efectivo</option>

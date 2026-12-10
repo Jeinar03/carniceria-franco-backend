@@ -175,6 +175,7 @@ class SalesController extends Controller
                 'fecha_venta' => now(),
                 'fecha_entrega' => $request->fecha_entrega,
                 'tipo_entrega' => $request->input('tipo_entrega') ?: Sale::ENTREGA_MANDADITO,
+                'canal' => Sale::CANAL_WEB,
                 'subtotal' => $subtotal,
                 'descuento' => $descuento,
                 'impuestos' => $impuestos,
